@@ -45,8 +45,22 @@ export function RegisterForm() {
 
   return (
     <AuthCard
+      eyebrow="Create account"
       title="Create your account"
-      description="Start with email and password authentication backed by Prisma and SQLite."
+      description="Set up your account with a clean onboarding flow backed by Prisma and SQLite, ready to grow into a full product experience."
+      aside={
+        <div className="space-y-4">
+          <div>
+            <p className="text-sm font-medium text-white">A strong first-run experience</p>
+            <p className="mt-2 text-sm leading-7 text-emerald-50/78">
+              Clear validation, immediate feedback, and a direct path into authenticated parts of the app.
+            </p>
+          </div>
+          <div className="rounded-[1.25rem] border border-white/12 bg-white/8 p-4 text-sm leading-7 text-emerald-50/78">
+            Designed to feel trustworthy from the very first interaction.
+          </div>
+        </div>
+      }
       footer={
         <>
           Already registered?{" "}
@@ -57,11 +71,11 @@ export function RegisterForm() {
         </>
       }
     >
-      <form className="space-y-4" onSubmit={handleSubmit}>
+      <form className="space-y-5" onSubmit={handleSubmit}>
         <label className="block space-y-2">
           <span className="text-sm font-medium text-slate-700">Name</span>
           <input
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition focus:border-emerald-500 focus:bg-white"
+            className="w-full rounded-2xl border border-border-soft bg-white/80 px-4 py-3.5 text-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] outline-none focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(15,118,110,0.12)]"
             type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -74,7 +88,7 @@ export function RegisterForm() {
         <label className="block space-y-2">
           <span className="text-sm font-medium text-slate-700">Email</span>
           <input
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition focus:border-emerald-500 focus:bg-white"
+            className="w-full rounded-2xl border border-border-soft bg-white/80 px-4 py-3.5 text-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] outline-none focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(15,118,110,0.12)]"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -87,7 +101,7 @@ export function RegisterForm() {
         <label className="block space-y-2">
           <span className="text-sm font-medium text-slate-700">Password</span>
           <input
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition focus:border-emerald-500 focus:bg-white"
+            className="w-full rounded-2xl border border-border-soft bg-white/80 px-4 py-3.5 text-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] outline-none focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(15,118,110,0.12)]"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -99,18 +113,22 @@ export function RegisterForm() {
         </label>
 
         {error ? (
-          <p className="rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
             {error}
           </p>
         ) : null}
 
         <button
-          className="w-full rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-2xl bg-[linear-gradient(135deg,#14532d_0%,#0f766e_100%)] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(20,83,45,0.18)] hover:-translate-y-0.5 hover:shadow-[0_20px_44px_rgba(20,83,45,0.24)] disabled:cursor-not-allowed disabled:opacity-60"
           type="submit"
           disabled={isPending}
         >
           {isPending ? "Creating account..." : "Create account"}
         </button>
+
+        <p className="text-center text-xs uppercase tracking-[0.24em] text-slate-400">
+          Passwords are stored as hashes
+        </p>
       </form>
     </AuthCard>
   );

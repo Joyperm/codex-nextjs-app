@@ -12,7 +12,7 @@ export default async function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,#bfdbfe,transparent_30%),linear-gradient(180deg,#eff6ff_0%,#f8fafc_100%)] px-6 py-16">
+    <main className="app-shell flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
       <RegisterForm />
     </main>
   );
